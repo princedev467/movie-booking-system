@@ -1,5 +1,4 @@
 const displayMovie =async (id)=>{
-    console.log(id);
 
     
 localStorage.setItem("cd",id );
@@ -10,7 +9,6 @@ localStorage.setItem("cd",id );
 const cinemadisplay = async () => {
 
   let cd = localStorage.getItem("cd");
-  console.log("LocalStorage ID:", cd);
 
   const response = await fetch("http://localhost:3000/cinema");
   const cdata = await response.json();
@@ -18,14 +16,12 @@ const cinemadisplay = async () => {
   // Find the selected cinema (string ID vs number ID fixed)
   let fdata = cdata.find(v => v.id == cd);
 
-  console.log("Selected Cinema:", fdata);
 
   if (!fdata) {
     document.getElementById("movie_info").innerHTML = "<h2>No cinema found</h2>";
     return;
   }
 
-  console.log(fdata);
   
   
   document.getElementById('movie_info').style.backgroundImage =
@@ -54,7 +50,7 @@ const cinemadisplay = async () => {
 
                 <div class="subscribe flex">
                   <i class="fas fa-search"></i>
-                  <i id="palybtn" class="fas fa-user"></i>
+                  <i class="fas fa-user"></i>
                   <button>SUBSCRIBE</button>
                 </div>
               </div>
@@ -79,7 +75,7 @@ const cinemadisplay = async () => {
                 <p>${fdata.cinema_address}</p>
                 <div class="button flex">
               <button class="btn" onclick="displayMovie('${fdata.id}')">BOOK NOW</button>
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
               <p>WATCH TRAILER</p>
             </div>
               </div>
@@ -116,15 +112,9 @@ const cinemadisplay = async () => {
       <p class="movie-overview">${fdata.cinema_address}</p>
 
       <div class="action-buttons">
-        <button class="btn btn-primary" onclick="watchTrailer()">
-          <i class="fas fa-play-circle"></i> Watch Trailer
-        </button>
-        <button class="btn btn-primary" onclick="addToWatchlist()">
-          <i class="fas fa-plus"></i> Watchlist
-        </button>
-        <button class="btn btn-primary" onclick="shareMovie()">
-          <i class="fas fa-share-alt"></i> Share
-        </button>
+        
+        
+        
       </div>
 
       <div class="director-info">

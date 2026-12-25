@@ -3,7 +3,6 @@ const handleMovieDisplay = async () => {
     const response = await fetch(`http://localhost:3000/movie`);
     const data = await response.json();
 
-    console.log("Fetched data:", data);
 
    
     const uniqueMovies = data.reduce((acc, movie) => {
@@ -13,7 +12,6 @@ const handleMovieDisplay = async () => {
       return acc;
     }, []);
 
-    console.log("Unique movies:", uniqueMovies);
 
     let html = "";
 
@@ -57,7 +55,6 @@ const handlecinema = async () => {
   try {
     const response = await fetch("http://localhost:3000/cinema");
     const data = await response.json();
-    console.log("Cinemas:", data);
 
     let print = "";
     data.forEach((v) => {
@@ -73,7 +70,7 @@ const handlecinema = async () => {
               </div>
             </div>
             <div class="content">
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
             </div>
             <div class="text">
                 <h3>${v.cinema_name}</h3>
@@ -92,7 +89,6 @@ const handlecinema = async () => {
 
    
   } catch (error) {
-    console.log("Error fetching cinema data:", error);
   }
 };
 

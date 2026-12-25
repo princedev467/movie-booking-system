@@ -2,7 +2,6 @@
 
 const displayCinema = (name) => {
 
-  console.log(name);
 
   localStorage.setItem("MOVIE",  JSON.stringify(name));
 
@@ -17,28 +16,22 @@ const handleDisplay = async () => {
     const responce = await fetch('http://localhost:3000/cinema');
     const cdata = await responce.json();
 
-    console.log(cdata);
 
 
     let localMOVIE = JSON.parse(localStorage.getItem("MOVIE"))
-    console.log(localMOVIE);
 
 
     const responce1 = await fetch(`http://localhost:3000/movie`);
     const mdata = await responce1.json();
 
-    console.log(mdata);
 
     let fdata = mdata.filter((v, i) => v.movie_name === localMOVIE)
 
-    console.log(fdata);
 
     const cid = fdata.map((v) => v.Cinema_id);
-    console.log(cid);
 
     let filterdata = cdata.filter((v) => cid.includes(v.id));
 
-    console.log(filterdata);
 
     let print = `
     
@@ -58,7 +51,7 @@ const handleDisplay = async () => {
               </div>
             </div>
             <div class="content">
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
             </div>
             <div class="text">
                 <h3>${v.cinema_name}</h3>
@@ -99,7 +92,6 @@ const handleDisplay = async () => {
       
     });
   } catch (error) {
-    console.log(error);
   }
 }
 
@@ -109,7 +101,6 @@ const moviedisplay = async () => {
 
 
   let localMOVIE = JSON.parse(localStorage.getItem("MOVIE"))
-  console.log(localMOVIE);
 
 
   const responce1 = await fetch(`http://localhost:3000/movie`);
@@ -122,7 +113,6 @@ const moviedisplay = async () => {
 
 
   let fdata = uniqueMovies.filter((v, i) => v.movie_name === localMOVIE);
-  console.log(fdata);
 
   let print = ``;
   fdata.map((v) => {
@@ -153,7 +143,7 @@ const moviedisplay = async () => {
 
             <div class="subscribe flex">
               <i class="fas fa-search"></i>
-              <i id="palybtn" class="fas fa-user"></i>
+              <i class="fas fa-user"></i>
              <button class="button2">Sign out</button>
             </div>
           </div>
@@ -178,7 +168,7 @@ const moviedisplay = async () => {
             <p>${v.movie_description}</p>
             <div class="button flex">
               <button class="btn" onclick="displayCinema('${v.movie_name}')">BOOK NOW</button>
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
               <p>WATCH TRAILER</p>
             </div>
           </div>
@@ -220,18 +210,9 @@ const moviedisplay = async () => {
           
           <div class="action-buttons">
            
-            <button class="btn btn-primary" onclick="watchTrailer()">
-              <i class="fas fa-play-circle"></i>
-              Watch Trailer
-            </button>
-            <button class="btn btn-primary" onclick="addToWatchlist()">
-              <i class="fas fa-plus"></i>
-              Watchlist
-            </button>
-            <button class="btn btn-primary" onclick="shareMovie()">
-              <i class="fas fa-share-alt"></i>
-              Share
-            </button>
+            
+            
+            
           </div>
           
           <div class="director-info">
@@ -242,7 +223,6 @@ const moviedisplay = async () => {
 
   `  });
 
-  console.log(p1);
 
   document.getElementById('moviedetail').innerHTML = p1;
 }
@@ -250,7 +230,6 @@ const moviedisplay = async () => {
 const handlebtn = async () => {
 
   const ldata = localStorage.getItem("Login");
-  console.log(ldata);
 
 
   let print = ``;
@@ -280,15 +259,11 @@ const handlereg = () => {
 
 }
 const handlelogout = () => {
-  console.log("hello");
 
   const ldata = localStorage.getItem("Login");
 
-  if (ldata === "true") {
-    localStorage.setItem("Login", "false");
-  } else {
-    localStorage.setItem("Login", "true");
-  }
+  localStorage.setItem("Login", "false");
+    localStorage.removeItem("User_id");
 
   handlebtn();
 }

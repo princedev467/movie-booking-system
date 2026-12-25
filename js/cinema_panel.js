@@ -1,6 +1,5 @@
 let update = null;
 const handleSubmit = async () => {
-  console.log("heloo");
   event.preventDefault();
 
   const name = document.getElementById("name").value;
@@ -12,11 +11,9 @@ const handleSubmit = async () => {
   const ci = document.getElementById('file_image')?.src;
 
 
-  console.log(cinema_img, ci);
 
   const arr = ci.split("/");
 
-  console.log(arr, arr.length - 1);
 
 
   let formerr = false;
@@ -68,7 +65,6 @@ const handleSubmit = async () => {
       cinema_img: cinema_img ? cinema_img : arr[arr.length - 1]
     }
 
-    console.log(obj);
 
     if (update === null) {
       try {
@@ -81,10 +77,8 @@ const handleSubmit = async () => {
         });
 
         const data = await responce.json();
-        console.log(data);
 
       } catch (error) {
-        console.log(error);
 
       }
     } else {
@@ -98,10 +92,8 @@ const handleSubmit = async () => {
         });
 
         const data = await responce.json();
-        console.log(data);
 
       } catch (error) {
-        console.log(error);
 
       }
     }
@@ -113,7 +105,6 @@ const listcinema = async () => {
   try {
     const responce = await fetch('http://localhost:3000/cinema');
     const data = await responce.json();
-    console.log(data);
 
     let print = `
         <div class="table-responsive">
@@ -157,7 +148,6 @@ const listcinema = async () => {
     document.getElementById('disp').innerHTML = print;
 
   } catch (error) {
-    console.log(error);
 
 
   }
@@ -171,33 +161,27 @@ const handleChange = () => {
 }
 const handledel = async (id) => {
 
-  console.log(id);
   try {
     const responce = await fetch(`http://localhost:3000/cinema/${id}`, {
       method: "DELETE"
     });
 
     const data = await responce.json();
-    console.log(data);
 
 
   } catch (error) {
-    console.log(error);
 
   }
 
 
 }
 const handleedit = async (id) => {
-  console.log(id);
   const responce = await fetch(`http://localhost:3000/cinema`);
 
   const data = await responce.json();
 
-  console.log(data);
 
   const obj = data.find(v => v.id === id);
-  console.log(obj);
 
   document.getElementById('name').value = obj.cinema_name;
   document.getElementById('email').value = obj.cinema_email;

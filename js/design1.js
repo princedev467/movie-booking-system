@@ -1,12 +1,10 @@
 const handleDisplay = async (name) => {
-  console.log(name);
   localStorage.setItem("MOVIE", JSON.stringify(name));
 
   window.location.href = "cinema_user.html";
 };
 
 const handlecinemaDisplay = async (id) => {
-  console.log(id);
 
   localStorage.setItem("cd", id);
 
@@ -16,7 +14,6 @@ const handlecinema = async () => {
   try {
     const response = await fetch("http://localhost:3000/cinema");
     const data = await response.json();
-    console.log("Cinemas:", data);
 
     let print = "";
     data.forEach((v) => {
@@ -32,7 +29,7 @@ const handlecinema = async () => {
               </div>
             </div>
             <div class="content">
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
             </div>
             <div class="text">
                 <h3>${v.cinema_name}</h3>
@@ -72,7 +69,6 @@ const handlecinema = async () => {
       },
     });
   } catch (error) {
-    console.log("Error fetching cinema data:", error);
   }
 
 };
@@ -82,7 +78,6 @@ const handlemovie = async () => {
   try {
     const response = await fetch("http://localhost:3000/movie");
     const data = await response.json();
-    console.log("Movies:", data);
 
 
     const uniqueMovies = data.reduce((acc, v) => {
@@ -104,7 +99,7 @@ const handlemovie = async () => {
               </div>
             </div>
             <div class="content">
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
             </div>
             <div class="text">
               <h3>${v.movie_name}</h3>
@@ -145,7 +140,6 @@ const handlemovie = async () => {
       },
     });
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -154,7 +148,6 @@ const handlemovie = async () => {
 
 // const handleregister = () => {
 
-//   console.log("hello");
 
 //   // window.location.
 // }
@@ -162,7 +155,6 @@ const handlemovie = async () => {
 const handlebtn = async () => {
 
   const ldata = localStorage.getItem("Login");
-  console.log(ldata);
 
 
   let print = ``;
@@ -192,15 +184,11 @@ const handlereg = () => {
 
 }
 const handlelogout = () => {
-  console.log("hello");
 
   const ldata = localStorage.getItem("Login");
 
-  if (ldata === "true") {
-    localStorage.setItem("Login", "false");
-  } else {
-    localStorage.setItem("Login", "true");
-  }
+  localStorage.setItem("Login", "false");
+    localStorage.removeItem("User_id");
 
   handlebtn();
 }
