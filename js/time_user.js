@@ -1,5 +1,4 @@
 const handleseat = async (time_show) => {
-  console.log(time_show);
 
   localStorage.setItem("time_show", JSON.stringify(time_show))
 
@@ -11,13 +10,10 @@ const handleTimeshow = async () => {
     let time_id = localStorage.getItem("time_id");
     let date = localStorage.getItem("date");
 
-    console.log("Time ID:", time_id);
-    console.log("Date:", date);
 
     const response = await fetch(`http://localhost:3000/time/${time_id}`);
     const tdata = await response.json();
 
-    console.log("Time Data:", tdata);
 
     let showTimes = tdata.Time_show || [];
     let html = "";
@@ -42,12 +38,10 @@ const handleTimeshow = async () => {
 
 const moviedisplay = async () => {
   let localMOVIE = JSON.parse(localStorage.getItem("MOVIE"));
-  console.log(localMOVIE);
 
   const response = await fetch("http://localhost:3000/movie");
   const mdata = await response.json();
 
-  console.log(mdata);
 
   let date = localStorage.getItem("date");
   let uniqueMovies = mdata.filter(
@@ -115,7 +109,7 @@ const moviedisplay = async () => {
 
               <div class="button flex">
                 <button class="btn">PLAY NOW</button>
-                <i  id="palybtn" class="fas fa-play"></i>
+                <i  class="fas fa-play"></i>
                 <p>WATCH TRAILER</p>
               </div>
             </div>

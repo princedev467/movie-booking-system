@@ -1,98 +1,25 @@
-const handleregister=async()=>{
-
-    const username=document.getElementById('username').value;
-    const email=document.getElementById('email').value;
-    const password=document.getElementById('password').value;
-    const confirmpassword=document.getElementById('confirmPassword').value;
-
-    console.log(username,email,password,confirmpassword);
-     
-    
+/* Register fixes: empty name/invalid email did not set formerr, duplicate
+   emails allowed, form reloaded page, no redirect after success. */
+const handleregister = async (event) => {
+  if (event) event.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmpassword = document.getElementById("confirmPassword").value;
   let formerr = false;
-
-
-  if (username === '') {
-    document.getElementById("nameErr").innerHTML = "please enter your name"
-  } else {
-    let nameRegex = /^[a-zA-Z ]+$/;
-    if (nameRegex.test(username)) {
-      document.getElementById("nameErr").innerHTML = "";
-    } else {
-      document.getElementById("nameErr").innerHTML = "please enter a valid username";
-      formerr = true;
-    }
-  }
-
-  if (email === '') {
-    document.getElementById("emailErr").innerHTML = "please enter your email"
-    formerr = true;
-  } else {
-    let emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,30}$/;
-    if (emailRegex.test(email)) {
-      document.getElementById("emailErr").innerHTML = "";
-    } else {
-      document.getElementById("emailErr").innerHTML = "please enter a valid email";
-    }
-  }
-
-  if (password === '') {
-    document.getElementById("passErr").innerHTML = "please enter your password";
-    formerr = true;
-  } else {
-         document.getElementById("passErr").innerHTML = "";
-    } 
-
- if (password !== confirmpassword) {
-   
-    document.getElementById("conpassErr").innerHTML = "your password is incorect";
-    formerr = true;
-  } else {
-    document.getElementById("conpassErr").innerHTML = "";
-  }
-
-     if (!formerr) {
-    let obj = {
-      user_name: username,
-      user_email: email,
-      user_password: password,
-      
-    }
-
-    console.log(obj);
-
-      try {
-        const responce = await fetch('http://localhost:3000/User', {
-          method: "POST",
-          body: JSON.stringify(obj),
-          headers: {
-            "Content-Type": "application/json"
-          }
-        });
-
-        const data = await responce.json();
-        console.log(data);
-
-        
-      } catch (error) {
-        console.log(error);
-
-      }
-    }
-  // window.location.href = 'login.html';
-  }
-
- 
-
-
-    
-    
-    
-    
-    
-    
-  
-     
-        
-
-
-       
+  const setErr = (id, msg) => { document.getElementById(id).textContent = msg; if (msg) formerr = true; };
+  setErr("nameErr", !username ? "Please enter your name" : !/^[a-zA-Z ]+$/.test(username) ? "Please enter a valid username" : "");
+  setErr("emailErr", !email ? "Please enter your email" : !/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,30}$/.test(email) ? "Please enter a valid email" : "");
+  setErr("passErr", !password ? "Please enter your password" : password.length < 6 ? "Password must be at least 6 characters" : "");
+  setErr("conpassErr", password !== confirmpassword ? "Passwords do not match" : "");
+  if (formerr) return;
+  try {
+    const users = await BookFlix.api("/User");
+    if (users.some((v) => v.user_email === email)) { setErr("emailErr", "This email is already registered. Please login."); return; }
+    await BookFlix.api("/User", { method: "POST",
+      body: JSON.stringify({ user_name: username, user_email: email, user_password: password }),
+      headers: { "Content-Type": "application/json" } });
+    window.location.href = "login.html";
+  } catch (error) { setErr("emailErr", "Could not reach the server. Start json-server and try again."); }
+};
+document.getElementById("registerForm").addEventListener("submit", handleregister);

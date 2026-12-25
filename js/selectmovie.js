@@ -1,6 +1,5 @@
 const handleDate = ( name) => {
 
-  console.log(name);
 
 localStorage.setItem("MOVIE", JSON.stringify(name));
 
@@ -15,32 +14,25 @@ const handleDisplay = async () => {
     const responce = await fetch('http://localhost:3000/cinema');
     const cdata = await responce.json();
 
-    console.log(cdata);
 
      let cd = localStorage.getItem("cd");
      
-  console.log("LocalStorage ID:", cd);
 
 
     const responce1 = await fetch(`http://localhost:3000/movie`);
     const mdata = await responce1.json();
 
-    console.log(mdata);
 
     
     let  filterdata= mdata.filter((v)=> cd.includes(v.Cinema_id));
-console.log(filterdata);
 
     // let fdata=mdata.filter((v,i)=>v.movie_name === localMOVIE)
 
-    // console.log(fdata);
 
     // const cid=fdata.map((v)=>v.Cinema_id);
-    // console.log(cid);
 
     // let  filterdata= cdata.filter((v)=> cid.includes(v.id));
 
-//     console.log(filterdata);
 
     let print = `
     
@@ -60,7 +52,7 @@ console.log(filterdata);
               </div>
             </div>
             <div class="content">
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
             </div>
             <div class="text">
                 <h3>${v.movie_name}</h3>
@@ -99,7 +91,6 @@ console.log(filterdata);
       },
     });
   } catch (error) {
-    console.log(error);
   }
 }
 

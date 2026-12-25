@@ -1,65 +1,23 @@
+/* My Bookings fixes: crashed when booked movie/cinema was deleted,
+   no empty/login state, invalid table markup, raw seat indexes shown. */
 const handleBooking = async () => {
-
-    const responce = await fetch('http://localhost:3000/Booking');
-    const udata = await responce.json();
-
-    console.log(udata);
-
-    const response1 = await fetch(`http://localhost:3000/movie`);
-    const mdata = await response1.json();
-
-    const responce2 = await fetch('http://localhost:3000/cinema');
-    const cdata = await responce2.json();
-
-
-    let c_name = localStorage.getItem("CINEMA_Name");
-    console.log(c_name);
-
-    let localMOVIE = JSON.parse(localStorage.getItem("MOVIE"));
-    console.log(localMOVIE);
-
-
-
-
-    let user_id = localStorage.getItem("User_id");
-    console.log(user_id);
-
-    let filter_user = udata.filter((v) => v.User_id === user_id);
-    console.log(filter_user);
-
-    let print = ``;
-
-    filter_user.map((v, i) => {
-
-        let filter_image = mdata.find((v1) => v1.id === v.Movie_id);
-        console.log(filter_image);
-
-        let filter_c = cdata.find((v2) => v2.id === v.Cinema_id);
-
-        print = print + `
-         <div class="user_data">
-         <td>
-        <img src="image/movie/${filter_image.movie_poster}"  width="90px" height="90px" >
-    </td>
-     
-     
-      <h3>${filter_image.movie_name}</h3>
-       <h3>${filter_c.cinema_name}</h3>
-      <h3>${v.Date}</h3>
-      <h3>${v.Time}</h3>
-      <h3>${v.Seats}</h3>
-      <h3>${v.Prize}</h3>
-     
-   </div>
-        `;
-    });
-
-    document.getElementById('user_info').innerHTML = print;
-
-    console.log(print);
-
-}
-
-window.onload = () => {
-    handleBooking();
+  const box = document.getElementById("user_info");
+  const user_id = localStorage.getItem("User_id");
+  if (!BookFlix.isLoggedIn() || !user_id) {
+    box.innerHTML = '<p class="empty-state">Please <a href="login.html">login</a> to see your bookings.</p>'; return;
+  }
+  try {
+    const [udata, mdata, cdata] = await Promise.all([BookFlix.api("/Booking"), BookFlix.api("/movie"), BookFlix.api("/cinema")]);
+    const mine = udata.filter((v) => String(v.User_id) === String(user_id));
+    if (!mine.length) { box.innerHTML = '<p class="empty-state">No bookings yet. <a href="movie.html">Browse movies</a> and book your first show.</p>'; return; }
+    box.innerHTML = mine.map((v) => {
+      const movie = mdata.find((m) => String(m.id) === String(v.Movie_id)) || {};
+      const cinema = cdata.find((c) => String(c.id) === String(v.Cinema_id)) || {};
+      const seats = String(v.Seats || "").split(",").filter(Boolean).map((s) => Number(s) + 1).join(", ");
+      return `<div class="user_data"><img src="image/movie/${movie.movie_poster || "movie1.webp"}" width="90" height="90" alt="Movie poster">
+        <div><h3>${movie.movie_name || "Movie"}</h3><p>${cinema.cinema_name || "Cinema"} - ${v.Date || ""} - ${v.Time || ""}</p>
+        <p>Seats: ${seats || "-"} - Total: Rs ${v.Prize || 0}</p></div></div>`;
+    }).join("");
+  } catch (error) { box.innerHTML = '<p class="empty-state">Could not load bookings. Start json-server and refresh.</p>'; }
 };
+window.addEventListener("DOMContentLoaded", handleBooking);

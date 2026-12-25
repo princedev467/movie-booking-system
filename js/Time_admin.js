@@ -6,15 +6,12 @@ const handlechange = async () => {
 
     const cinema = document.getElementById("cinema_list").value;
 
-    console.log(cinema);
 
    let  cinema_id = cinema;
     const responce = await fetch('http://localhost:3000/movie');
     const data = await responce.json();
-    console.log(data);
 
     const tdata = data.filter((v, i) => v.Cinema_id === cinema);
-    console.log(tdata);
     let print = `
        <option value="0">Select Movie</option>
       
@@ -29,7 +26,6 @@ const handlechange = async () => {
     document.getElementById('movie_list').innerHTML = print;
 
   } catch (error) {
-    console.log(error);
 
   }
 }
@@ -40,9 +36,7 @@ const handleSubmit = async () => {
   const cinema = document.getElementById("cinema_list").value;
   const movie = document.getElementById("movie_list").value;
 
-  console.log(cinema, movie);
 
-  console.log(mdata);
 
 }
 
@@ -51,11 +45,9 @@ const handlecinema = async () => {
     const responce = await fetch('http://localhost:3000/cinema');
     const data = await responce.json();
 
-    console.log(data);
 
   let  cdata = data;
 
-    console.log(cdata);
 
 
     let print = `
@@ -71,7 +63,6 @@ const handlecinema = async () => {
     document.getElementById('cinema_list').innerHTML = print;
 
   } catch (error) {
-    console.log(error);
   }
 }
 
@@ -80,7 +71,6 @@ const handlemovie = async () => {
     const responce = await fetch(`http://localhost:3000/movie`);
     const data = await responce.json();
 
-    console.log(data);
 
    
 
@@ -97,7 +87,6 @@ const handlemovie = async () => {
     })
     document.getElementById('movie_list').innerHTML = print;
   } catch (error) {
-    console.log(error);
   }
 }
 
@@ -110,8 +99,6 @@ const handleTime = async () => {
   const start = document.getElementById('start_date').value;
   const end = document.getElementById('end_date').value
 
-  console.log(start);
-  console.log(end);
 
 
  
@@ -121,7 +108,6 @@ const handleTime = async () => {
   for (let i = 0; i < time.length; i++) {
     timedata.push(time[i].value);
   }
-  console.log(timedata);
 
 
   let obj = {
@@ -133,7 +119,6 @@ const handleTime = async () => {
   }
 
 
-  console.log(obj);
   if (update === null) {
     try {
       const responce = await fetch('http://localhost:3000/time', {
@@ -145,10 +130,8 @@ const handleTime = async () => {
       });
 
       const data = await responce.json();
-      console.log(data);
 
     } catch (error) {
-      console.log(error);
 
     }
   } else {
@@ -162,10 +145,8 @@ const handleTime = async () => {
       });
 
       const data = await responce.json();
-      console.log(data);
 
     } catch (error) {
-      console.log(error);
 
     }
   }
@@ -176,7 +157,6 @@ const timelist = async () => {
   try {
     const responce = await fetch('http://localhost:3000/time');
     const data = await responce.json();
-    console.log(data);
 
 
     let print = `
@@ -205,16 +185,11 @@ const responce1 = await fetch('http://localhost:3000/cinema');
  const responce2 = await fetch(`http://localhost:3000/movie`);
     const mdata = await responce2.json();
 
-      console.log(cdata);
-    console.log(mdata);
-    console.log(data);
 
     data.map(v => {
 
       const cinema_obj = cdata.find(v1 => v1.id == v.Cinema_id);
       const movie_obj = mdata.find(v2 => v2.id == v.Movie_id);
-console.log(cinema_obj);
-console.log(movie_obj);
 
 
       print += `
@@ -246,13 +221,11 @@ console.log(movie_obj);
     document.getElementById('disp').innerHTML = print;
 
   } catch (error) {
-    console.log(error);
 
   }
 }
 
 const handleDisplay = (timedata = '') => { //data get
-  console.log(timedata);
   if (event) {
     event.preventDefault();
   }
@@ -278,7 +251,6 @@ const handleDisplay = (timedata = '') => { //data get
   
 
 
-  console.log(add.children.length);
 
   if (add.children.length > 0) {
     let btnD = document.createElement('button');
@@ -294,7 +266,6 @@ const handleDisplay = (timedata = '') => { //data get
 
 }
 const handledel = async (id) => {
-  console.log(id);
 
   try {
     const responce = await fetch(`http://localhost:3000/time/${id}`, {
@@ -303,25 +274,19 @@ const handledel = async (id) => {
 
 
     const data = await responce.json();
-    console.log(data);
 
   } catch (error) {
-    console.log(error);
   }
 
 }
 
 const handleedit = async (id) => {
-  console.log(id);
   const responce = await fetch(`http://localhost:3000/time`);
   const data = await responce.json()
 
-  console.log(data);
-  // console.log(data.cinema_id);
   
 
   const obj = data.find(v => v.id === id);
-  console.log(obj);
 
   document.getElementById('start_date').value = obj.time_start;
   document.getElementById('end_date').value = obj.time_end;
@@ -332,10 +297,8 @@ const handleedit = async (id) => {
  
 
   const td = obj.Time_show;
-  console.log(td);
 
 
-  console.log(td.length);
 
 
   document.getElementById('add').innerHTML = ''; //empty mate

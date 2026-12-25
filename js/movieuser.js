@@ -1,6 +1,5 @@
 const handleDate=async (id ,name) =>{
  
-console.log(id);
 
 
 localStorage.setItem("cd",id );
@@ -8,7 +7,6 @@ localStorage.setItem("cd",id );
  const responce1 = await fetch(`http://localhost:3000/movie`);
     const mdata = await responce1.json();
 
-    console.log(mdata);
 
   
 localStorage.setItem("CINEMA_Name",name);
@@ -20,12 +18,10 @@ window.location.href = 'date_user.html';
 const handleDisplay = async () => {
   try {
     let localMOVIE =  JSON.parse(localStorage.getItem("MOVIE"));
-    console.log(localMOVIE);
 
     const responce = await fetch('http://localhost:3000/cinema');
     const cdata = await responce.json();
 
-    console.log(cdata);
 
 
     
@@ -33,18 +29,14 @@ const handleDisplay = async () => {
   const responce1 = await fetch(`http://localhost:3000/movie`);
     const mdata = await responce1.json();
 
-    console.log(mdata);
 
     let fdata=mdata.filter((v,i)=>v.movie_name === localMOVIE)
 
-    console.log(fdata);
     
     const cid=fdata.map((v)=>v.Cinema_id);
-    console.log(cid);
  
 let  filterdata= cdata.filter((v)=> cid.includes(v.id));
 
-console.log(filterdata);
 
     let print = `
     
@@ -64,7 +56,7 @@ console.log(filterdata);
               </div>
             </div>
             <div class="content">
-              <i id="palybtn" class="fas fa-play"></i>
+              <i class="fas fa-play"></i>
             </div>
             <div class="text">
                 <h3>${v.cinema_name}</h3>
@@ -103,14 +95,12 @@ console.log(filterdata);
       },
     });
   } catch (error) {
-    console.log(error);
   }
 }
 
 const handlebtn = async () => {
 
   const ldata = localStorage.getItem("Login");
-  console.log(ldata);
 
 
   let print = ``;
@@ -140,15 +130,11 @@ const handlereg = () => {
 
 }
 const handlelogout = () => {
-  console.log("hello");
 
   const ldata = localStorage.getItem("Login");
 
-  if (ldata === "true") {
-    localStorage.setItem("Login", "false");
-  } else {
-    localStorage.setItem("Login", "true");
-  }
+  localStorage.setItem("Login", "false");
+    localStorage.removeItem("User_id");
 
   handlebtn();
 }

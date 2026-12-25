@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie</title>
+  <title>Movies — BookFlix Admin</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -16,14 +16,12 @@
     rel="stylesheet">
 
   <!-- Material Icons -->
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/movie_panel.css">
   <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
 
   <style>
     .error {
@@ -145,6 +143,7 @@
       padding: 30px;
     }
   </style>
+  <link rel="stylesheet" href="css/polish.css">
 </head>
 
 <body>
@@ -226,7 +225,7 @@
         <textarea name="description" id="description" placeholder="Enter description"></textarea><br><br>
 
         <label for="image" class="limg">Enter your image</label><br>
-        <img src="" alt="" name="file_image" id="file_image" width="50px" height="50px">
+        
         <input type="file" name="image" id="image" class="simg" onchange="handleChange()">
         <br><br>
         <input type="submit" class="button2">
@@ -255,6 +254,7 @@
     integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
     crossorigin="anonymous"></script>
   <script src="js/movie_panel.js"></script>
+  <script src="js/common.js"></script>
 </body>
 
 </html>
